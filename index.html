@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Join WhatsApp hookup group</title>
+  <style>
+    body{font-family:sans-serif;background:#f7faf9;margin:0;padding:24px;color:#111}
+    .box{max-width:600px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+    h1{font-size:20px;margin-bottom:10px}
+    p{margin:8px 0}
+    button,input[type=file]{margin:6px 0;padding:10px;border-radius:6px;border:1px solid #ccc;cursor:pointer}
+    button{background:#16a34a;color:#fff;border:none}
+    .hidden{display:none}
+    .proofs{margin-top:10px}
+    img{max-width:120px;margin:6px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    a.join{display:inline-block;margin-top:14px;padding:10px 14px;background:#0ea5a5;color:#fff;text-decoration:none;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Join Our Hookup WhatsApp Group</h1>
+    <p>To join, please share this invite message in <strong>3 different WhatsApp groups</strong> and upload screenshots as proof.</p>
+
+    <button id="shareBtn">Share to 3 different WhatsApp Groups</button>
+
+    <div class="proofs">
+      <p>Upload 3 screenshots (one for each group):</p>
+      <input type="file" id="proof1" accept="image/*"><br>
+      <input type="file" id="proof2" accept="image/*"><br>
+      <input type="file" id="proof3" accept="image/*"><br>
+      <div id="preview"></div>
+    </div>
+
+    <button id="verifyBtn">Verify & Join</button>
+
+    <div id="result" class="hidden">
+      <p>✅ Thank you! You can now join the group:</p>
+      <a class="join" id="joinLink" target="_blank">Join WhatsApp Group</a>
+    </div>
+  </div>
+
+<script>
+  const INVITE_LINK = 'https://chat.whatsapp.com/EON9sQATiydJEosW6plqlq?mode=ems_copy_t'; // change to your real link
+  const MESSAGE = `Join this amazing group: ${INVITE_LINK}`;
+
+  document.getElementById('shareBtn').addEventListener('click',()=>{
+    const url = 'https://api.whatsapp.com/send?text='+encodeURIComponent(MESSAGE);
+    window.open(url,'_blank');
+  });
+
+  const proofInputs = [document.getElementById('proof1'),document.getElementById('proof2'),document.getElementById('proof3')];
+  const preview = document.getElementById('preview');
+  proofInputs.forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      preview.innerHTML='';
+      proofInputs.forEach(f=>{
+        if(f.files[0]){
+          const img=document.createElement('img');
+          img.src=URL.createObjectURL(f.files[0]);
+          preview.appendChild(img);
+        }
+      });
+    });
+  });
+
+  document.getElementById('verifyBtn').addEventListener('click',()=>{
+    if(proofInputs.every(f=>f.files.length>0)){
+      document.getElementById('result').classList.remove('hidden');
+      document.getElementById('joinLink').href=INVITE_LINK;
+    } else {
+      alert('Please upload 3 screenshots as proof before joining.');
+    }
+  });
+</script>
+</body>
+</html>
